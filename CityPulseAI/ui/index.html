@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>City Pulse AI | Smart Urban Radar (iWISE Challenge 19)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Aerial Night City Grid & Neon Glow Background -->
+  <div class="bg-city-map" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-top" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-right" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Left Vertical Glass Icon Sidebar -->
+    <aside class="cmd-sidebar" aria-label="Main Navigation">
+      <nav class="sidebar-nav">
+        <a href="#sec-overview" class="nav-item active" title="Home">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2 3 10.5h2.5V20h5.2v-5.5h2.6V20h5.2v-9.5H21L12 3.2z"/></svg>
+          <span>Home</span>
+        </a>
+        <a href="#sec-overview" class="nav-item" title="Traffic Radar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 14l1.5-4.5A2 2 0 0 1 8.4 8h7.2a2 2 0 0 1 1.9 1.5L19 14"/><rect x="3" y="14" width="18" height="5" rx="2"/><circle cx="7.5" cy="16.5" r="1"/><circle cx="16.5" cy="16.5" r="1"/></svg>
+          <span>Traffic</span>
+        </a>
+        <a href="#sec-timeline" class="nav-item" title="Analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19h16M7 16v-5M12 16V7M17 16v-8"/></svg>
+          <span>Analytics</span>
+        </a>
+        <a href="#sec-simulator" class="nav-item" title="Simulator">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+          <span>Simulator</span>
+        </a>
+        <a href="#sec-timeline" class="nav-item nav-alerts" id="nav-alerts-link" title="Anomaly Alerts">
+          <span class="nav-badge">3</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3.5 3.5 19h17L12 3.5z"/><path d="M12 9.5v4.5M12 16.8h.01"/></svg>
+          <span>Alerts</span>
+        </a>
+        <a href="#sec-decision" class="nav-item" title="Reports & Advice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></svg>
+          <span>Reports</span>
+        </a>
+        <a href="#sec-overview" class="nav-item" id="nav-settings-link" title="Language / Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <!-- Glowing Mini Skyline Accent at Bottom of Sidebar -->
+      <div class="sidebar-skyline" aria-hidden="true">
+        <svg viewBox="0 0 80 72" fill="none">
+          <path d="M6 68V44h8v24M18 68V32h10v36M32 68V18l4-8 4 8v50M44 68V28h11v40M59 68V38h9v30M71 68V48h6v20" stroke="url(#skyGrad)" stroke-width="1.6" fill="rgba(0,229,255,0.12)"/>
+          <line x1="2" y1="68" x2="78" y2="68" stroke="#00e5ff" stroke-width="1.5" opacity="0.7"/>
+          <defs>
+            <linearGradient id="skyGrad" x1="40" y1="8" x2="40" y2="68" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#00f2ff"/>
+              <stop offset="1" stop-color="#0284c7" stop-opacity="0.3"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard Column -->
+    <div class="app-main">
+      <!-- Top Header Bar -->
+      <header class="top-header" id="sec-overview">
+        <div class="header-left">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 56 38" fill="none">
+              <path d="M4 34V22h5v12M12 34V14h6v20M21 34V6l3-4 3 4v28M30 34V11h7v23M40 34V17h6v17M49 34V24h4v10" stroke="#00f0ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="rgba(0,240,255,0.14)"/>
+              <path d="M2 35h52" stroke="#00f0ff" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="brand-copy">
+            <h1 id="hero-title">City Pulse AI</h1>
+            <p id="hero-sub">Smart Urban Radar</p>
+          </div>
+          <div class="live-status-pill">
+            <span class="pill-arrow">↓</span>
+            <span id="badge-text">LIVE</span>
+            <span class="live-dot"></span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="live-clock">
+            <span class="live-dot"></span>
+            <span id="live-datetime">Mon, Apr 28, 2026 &nbsp; 14:37:26</span>
+          </div>
+          <button id="btn-lang" class="btn-icon-pill" type="button" title="Switch Language">🌐 FA/EN</button>
+          <div class="user-avatar" title="Smart City Operator">
+            <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <circle cx="18" cy="18" r="17" fill="#0d2238" stroke="#00e5ff" stroke-width="1.4"/>
+              <circle cx="18" cy="14" r="5.5" fill="#7dd3fc"/>
+              <path d="M8.5 29.5c1.8-4.8 5.2-7 9.5-7s7.7 2.2 9.5 7" fill="#38bdf8"/>
+            </svg>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-main">
+        <!-- Row 1: 5 Glowing KPI Cards + Circular Urban Traffic Radar -->
+        <section class="top-radar-row" id="sec-kpis">
+          <div class="kpi-primary-strip">
+            <!-- KPI 1: MAE -->
+            <div class="kpi-card">
+              <div class="kpi-label" id="lbl-mae">MAE</div>
+              <div class="kpi-val-row">
+                <div class="kpi-value" id="kpi-mae">--</div>
+                <span class="kpi-delta pos">↓ 12.8%</span>
+              </div>
+              <div class="kpi-bottom">
+                <span class="kpi-sub" id="sub-mae">unseen 2026</span>
+                <svg class="kpi-spark" viewBox="0 0 90 28" fill="none"><path d="M2 22 C16 20, 22 10, 36 14 C48 18, 58 24, 72 16 C80 12, 85 8, 89 6" stroke="#00e5ff" stroke-width="2" fill="none"/><path d="M2 22 C16 20, 22 10, 36 14 C48 18, 58 24, 72 16 C80 12, 85 8, 89 6 V28 H2 Z" fill="url(#sp1)"/></svg>
+              </div>
+            </div>
+
+            <!-- KPI 2: RMSE -->
+            <div class="kpi-card">
+              <div class="kpi-label">RMSE</div>
+              <div class="kpi-val-row">
+                <div class="kpi-value" id="kpi-rmse">--</div>
+                <span class="kpi-delta pos">↓ 14.1%</span>
+              </div>
+              <div class="kpi-bottom">
+                <span class="kpi-sub">test error</span>
+                <svg class="kpi-spark" viewBox="0 0 90 28" fill="none"><path d="M2 18 C15 12, 26 22, 42 15 C56 9, 68 20, 89 10" stroke="#00e5ff" stroke-width="2" fill="none"/><path d="M2 18 C15 12, 26 22, 42 15 C56 9, 68 20, 89 10 V28 H2 Z" fill="url(#sp1)"/></svg>
+              </div>
+            </div>
+
+            <!-- KPI 3: R2 -->
+            <div class="kpi-card">
+              <div class="kpi-label">R²</div>
+              <div class="kpi-val-row">
+                <div class="kpi-value" id="kpi-r2">--</div>
+                <span class="kpi-delta pos">↑ 1.2%</span>
+              </div>
+              <div class="kpi-bottom">
+                <span class="kpi-sub">fit score</span>
+                <svg class="kpi-spark" viewBox="0 0 90 28" fill="none"><path d="M2 24 C18 22, 30 12, 45 16 C60 20, 72 10, 89 13" stroke="#00e5ff" stroke-width="2" fill="none"/><path d="M2 24 C18 22, 30 12, 45 16 C60 20, 72 10, 89 13 V28 H2 Z" fill="url(#sp1)"/></svg>
+              </div>
+            </div>
+
+            <!-- KPI 4: ROC-AUC -->
+            <div class="kpi-card">
+              <div class="kpi-label" id="lbl-auc">ROC-AUC</div>
+              <div class="kpi-val-row">
+                <div class="kpi-value" id="kpi-auc">--</div>
+                <span class="kpi-delta pos">↑ 0.3%</span>
+              </div>
+              <div class="kpi-bottom">
+                <span class="kpi-sub" id="sub-auc">anomaly rank</span>
+                <svg class="kpi-spark" viewBox="0 0 90 28" fill="none"><path d="M2 22 C20 14, 34 20, 50 13 C64 8, 76 18, 89 11" stroke="#00e5ff" stroke-width="2" fill="none"/><path d="M2 22 C20 14, 34 20, 50 13 C64 8, 76 18, 89 11 V28 H2 Z" fill="url(#sp1)"/></svg>
+              </div>
+            </div>
+
+            <!-- KPI 5: 90% CI -->
+            <div class="kpi-card">
+              <div class="kpi-label" id="lbl-ci">90% CI</div>
+              <div class="kpi-val-row">
+                <div class="kpi-value">90%</div>
+              </div>
+              <div class="kpi-bottom">
+                <span class="kpi-sub" id="sub-ci">5th–95th band</span>
+                <svg class="kpi-spark" viewBox="0 0 90 28" fill="none"><path d="M2 20 C16 24, 28 11, 46 15 C60 19, 74 14, 89 16" stroke="#00e5ff" stroke-width="2" fill="none"/><path d="M2 20 C16 24, 28 11, 46 15 C60 19, 74 14, 89 16 V28 H2 Z" fill="url(#sp1)"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Shared Sparkline Gradient Def -->
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+            <defs>
+              <linearGradient id="sp1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.38"/>
+                <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.0"/>
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <!-- Circular Glowing Urban Traffic Radar Widget -->
+          <div class="radar-showcase">
+            <div class="radar-orb" aria-hidden="true">
+              <div class="radar-outer-arc"></div>
+              <div class="radar-inner">
+                <svg class="radar-roads" viewBox="0 0 120 120" fill="none">
+                  <circle cx="60" cy="60" r="52" stroke="rgba(0,229,255,0.22)" stroke-width="1"/>
+                  <circle cx="60" cy="60" r="36" stroke="rgba(0,229,255,0.24)" stroke-width="1" stroke-dasharray="3 3"/>
+                  <circle cx="60" cy="60" r="20" stroke="rgba(0,229,255,0.3)" stroke-width="1"/>
+                  <line x1="60" y1="6" x2="60" y2="114" stroke="rgba(0,229,255,0.16)" stroke-width="1"/>
+                  <line x1="6" y1="60" x2="114" y2="60" stroke="rgba(0,229,255,0.16)" stroke-width="1"/>
+                  <!-- Glowing city arteries -->
+                  <path d="M18 32 Q42 46 60 60 T102 86" stroke="#10b981" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M24 92 Q48 72 60 60 T96 28" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>
+                  <path d="M44 14 Q55 38 60 60 T74 106" stroke="#ff3b6b" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M14 66 Q38 62 60 60 T106 52" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+                </svg>
+                <div class="radar-sweep"></div>
+                <div class="radar-hub"></div>
+              </div>
+            </div>
+            <div class="radar-meta">
+              <div class="radar-title"><span class="live-dot"></span> Urban Traffic Radar</div>
+              <div class="radar-sub">
+                <span>Live Monitoring</span>
+                <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Compact Secondary Metrics Pill Bar (Preserves Precision, Recall, F1, Commute Delay IDs) -->
+        <div class="secondary-kpi-bar">
+          <div class="sec-kpi-pill">
+            <span class="sec-kpi-lbl">Precision</span>
+            <strong id="kpi-precision">--</strong>
+          </div>
+          <div class="sec-kpi-pill">
+            <span class="sec-kpi-lbl">Recall</span>
+            <strong id="kpi-recall">--</strong>
+          </div>
+          <div class="sec-kpi-pill">
+            <span class="sec-kpi-lbl">F1 Score</span>
+            <strong id="kpi-f1">--</strong>
+          </div>
+          <div class="sec-kpi-pill sec-kpi-delay">
+            <span class="sec-kpi-lbl" id="lbl-delay">Est. Commute Impact</span>
+            <strong id="kpi-delay">--</strong>
+            <span class="sec-kpi-note" id="sub-delay">delay &amp; extra fuel</span>
+          </div>
+        </div>
+
+        <!-- Row 2: Main Urban Pulse Timeline Panel -->
+        <section class="glass-panel timeline-panel" id="sec-timeline">
+          <div class="panel-top-row">
+            <div class="panel-title-group">
+              <span class="pulse-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#00f0ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg>
+              </span>
+              <h2 id="sec1-title">Urban Pulse Timeline 2026</h2>
+              <div class="chart-legend-pills">
+                <span class="leg-item"><i class="dot-cyan"></i> Forecast</span>
+                <span class="leg-item"><i class="dot-blue"></i> 90% Confidence Interval</span>
+                <span class="leg-item"><i class="dot-pink"></i> Anomaly</span>
+              </div>
+            </div>
+            <div class="timeline-top-actions">
+              <p id="sec1-desc" class="sr-desc">Slide across hours or jump to a flagged observation.</p>
+              <button id="btn-anomaly" class="btn-anomaly-pill" type="button">⚠ Jump to Anomaly Alert</button>
+            </div>
+          </div>
+
+          <!-- Compact Glass Inspector Strip -->
+          <div class="inspector-strip">
+            <div class="insp-chip">
+              <span class="insp-title" id="out1-title">Predicted Value</span>
+              <strong class="insp-val" id="insp-pred">--</strong>
+              <span class="insp-note" id="insp-weather">Weather: --</span>
+            </div>
+            <div class="insp-chip">
+              <span class="insp-title" id="out2-title">Predicted Trend</span>
+              <strong class="insp-val" id="insp-trend">--</strong>
+              <span class="insp-note" id="out2-note">vs previous hour</span>
+            </div>
+            <div class="insp-chip">
+              <span class="insp-title" id="out3-title">90% Interval</span>
+              <strong class="insp-val" id="insp-ci">--</strong>
+              <span class="insp-note" id="out3-note">Safe range</span>
+            </div>
+            <div class="insp-chip" id="insp-status-card">
+              <span class="insp-title" id="out4-title">Status</span>
+              <strong class="insp-val" id="insp-status">--</strong>
+              <span class="insp-note" id="insp-cause">Cause: --</span>
+            </div>
+            <div class="insp-chip">
+              <span class="insp-title" id="out5-title">Actual vs Predicted</span>
+              <strong class="insp-val" id="insp-actual">--</strong>
+              <span class="insp-note" id="insp-impact">Delay &amp; Fuel: --</span>
+            </div>
+          </div>
+
+          <p class="chart-hint" id="chart-hint">Click on any point in the chart to inspect that hour.</p>
+          <div class="chart-wrapper">
+            <canvas id="pulseChart"></canvas>
+          </div>
+
+          <!-- Bottom Playback Slider Bar (Matches Reference Image) -->
+          <div class="timeline-playback-bar">
+            <div class="time-range-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span id="lbl-sel-hour">Time Range:</span>
+              <strong id="slider-time-label">--</strong>
+            </div>
+            <div class="slider-track-wrap">
+              <input type="range" id="hour-slider" min="0" max="167" value="11" />
+            </div>
+            <div class="playback-btns">
+              <button id="btn-prev" class="btn-circle" type="button" title="Previous Hour">⏮</button>
+              <button id="btn-next" class="btn-circle btn-circle-accent" type="button" title="Next Hour">⏭</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Row 3: Two Equal Bottom Glass Cards (50/50 Split) -->
+        <section class="bottom-bento-grid">
+          <!-- Bottom Left: What-If Simulator -->
+          <div class="glass-panel sim-card" id="sec-simulator">
+            <div class="card-head">
+              <div class="card-head-left">
+                <span class="head-icon cyan-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>
+                </span>
+                <div>
+                  <h2 id="sec2-title">What-If Simulator</h2>
+                  <p id="sec2-desc">Explore scenarios and plan ahead</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-split-body">
+              <!-- Left Sliders Column -->
+              <div class="sim-sliders-col">
+                <label class="sim-row">
+                  <span class="sim-row-label">
+                    <span id="lbl-sim-hour">🕒 Hour of Day</span>
+                  </span>
+                  <input type="range" id="sim-hour" min="0" max="23" value="8" />
+                  <strong class="sim-val-pill" id="sim-hour-val">8:00</strong>
+                </label>
+
+                <label class="sim-row">
+                  <span class="sim-row-label">
+                    <span id="lbl-sim-obs">🚗 Observed Traffic</span>
+                  </span>
+                  <input type="range" id="sim-obs" min="100" max="7500" step="100" value="4800" />
+                  <strong class="sim-val-pill" id="sim-obs-val">4,800</strong>
+                </label>
+
+                <label class="sim-row sim-select-row">
+                  <span class="sim-row-label">
+                    <span id="lbl-sim-weather">🌦️ Weather Impact</span>
+                  </span>
+                  <select id="sim-weather" class="glass-select">
+                    <option value="clear">☀️ Clear Sky (Normal)</option>
+                    <option value="rain">🌧️ Heavy Rain (-8% flow)</option>
+                    <option value="snow">❄️ Snowstorm (-18% flow)</option>
+                  </select>
+                </label>
+
+                <button type="button" class="btn-run-sim" id="btn-run-sim-visual">Run Simulation ▶</button>
+              </div>
+
+              <!-- Right Weather Scenario Buttons Column -->
+              <div class="sim-scenarios-col">
+                <div class="scenario-heading">Weather Scenario</div>
+                <button id="btn-sc1" class="btn-scenario" type="button">❄️ Snow</button>
+                <button id="btn-sc2" class="btn-scenario active" type="button">⚡ Surge</button>
+                <button id="btn-sc3" class="btn-scenario" type="button">💧 Drop</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Right: Smart City Decision & Citizen Advice -->
+          <div class="glass-panel decision-card" id="sec-decision">
+            <div class="card-head">
+              <div class="card-head-left">
+                <span class="head-icon shield-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5.5v6c0 5.1 3.4 9.8 8 11 4.6-1.2 8-5.9 8-11v-6L12 2z"/></svg>
+                </span>
+                <div>
+                  <h3 id="sim-out-title">Smart City Decision &amp; Citizen Advice</h3>
+                  <p class="card-sub">Real-time insights. Better decisions.</p>
+                </div>
+              </div>
+              <span id="sim-status" class="optimized-badge">Normal</span>
+            </div>
+
+            <div class="decision-body">
+              <!-- Futuristic Mini City Visual Card -->
+              <div class="city-thumb-card" aria-hidden="true">
+                <svg viewBox="0 0 220 130" fill="none" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <linearGradient id="skyBg" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#0b2a4a"/>
+                      <stop offset="65%" stop-color="#07182e"/>
+                      <stop offset="100%" stop-color="#030b16"/>
+                    </linearGradient>
+                    <linearGradient id="towerGlow" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#38bdf8"/>
+                      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.15"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="220" height="130" fill="url(#skyBg)"/>
+                  <circle cx="110" cy="48" r="46" fill="#00e5ff" opacity="0.12"/>
+                  <!-- City Towers -->
+                  <rect x="14" y="54" width="16" height="58" fill="#0f2942" stroke="#38bdf8" stroke-opacity="0.4"/>
+                  <rect x="34" y="40" width="20" height="72" fill="#133454" stroke="#38bdf8" stroke-opacity="0.5"/>
+                  <rect x="60" y="60" width="18" height="52" fill="#0d243b" stroke="#38bdf8" stroke-opacity="0.35"/>
+                  <!-- Central Needle Tower -->
+                  <path d="M107 18 L113 18 L116 112 L104 112 Z" fill="url(#towerGlow)"/>
+                  <circle cx="110" cy="34" r="6" fill="#7dd3fc" opacity="0.9"/>
+                  <rect x="132" y="46" width="22" height="66" fill="#133454" stroke="#38bdf8" stroke-opacity="0.5"/>
+                  <rect x="158" y="34" width="24" height="78" fill="#163b5e" stroke="#00e5ff" stroke-opacity="0.6"/>
+                  <rect x="186" y="58" width="20" height="54" fill="#0f2942" stroke="#38bdf8" stroke-opacity="0.4"/>
+                  <!-- Highway Light Trails -->
+                  <path d="M0 124 Q85 98 110 112 T220 122" stroke="#00e5ff" stroke-width="2.2" fill="none"/>
+                  <path d="M0 128 Q90 106 115 118 T220 128" stroke="#f59e0b" stroke-width="1.6" fill="none" opacity="0.85"/>
+                </svg>
+              </div>
+
+              <!-- Action & Decision Rows -->
+              <div class="decision-rows">
+                <div class="dec-row">
+                  <span class="dec-icon green">✓</span>
+                  <div class="dec-text">
+                    <span id="lbl-exp">Expected Traffic</span> &amp; <span id="lbl-band">90% Band</span>
+                  </div>
+                  <div class="dec-val cyan">
+                    <span id="sim-expected">--</span> <small>(<span id="sim-band">--</span>)</small>
+                  </div>
+                </div>
+
+                <div class="dec-row">
+                  <span class="dec-icon blue">i</span>
+                  <div class="dec-text">
+                    <span id="lbl-trd">Trend</span> &amp; <span id="lbl-rc">Cause</span>: <span id="sim-cause">--</span>
+                  </div>
+                  <div class="dec-val blue-txt" id="sim-trend">--</div>
+                </div>
+
+                <div class="dec-row">
+                  <span class="dec-icon pink">📣</span>
+                  <div class="dec-text" id="sim-advice">--</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Decision Footer Strip -->
+            <div class="decision-footer">
+              <span><strong id="lbl-st">Status:</strong> Active Radar</span>
+              <span class="sep">|</span>
+              <span><strong id="lbl-imp">Impact:</strong> <em id="sim-impact">--</em></span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="footer-text">
+        City Pulse AI • LIVE
+      </footer>
+    </div>
+  </div>
+
+  <script src="dashboard_data.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Live clock + visual active states without modifying app.js
+    (function () {
+      const clockEl = document.getElementById('live-datetime');
+      function tick() {
+        if (!clockEl) return;
+        const now = new Date();
+        const d = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: '2-digit', year: 'numeric' });
+        const t = now.toLocaleTimeString('en-GB', { hour12: false });
+        clockEl.textContent = d + '   ' + t;
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      // Scenario active glow toggle
+      const scBtns = document.querySelectorAll('.btn-scenario');
+      scBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          scBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      // Run Simulation visual trigger
+      const runBtn = document.getElementById('btn-run-sim-visual');
+      if (runBtn) {
+        runBtn.addEventListener('click', () => {
+          const obs = document.getElementById('sim-obs');
+          if (obs) obs.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+      }
+
+      // Sidebar Alerts shortcut -> jump to anomaly
+      const alertLink = document.getElementById('nav-alerts-link');
+      if (alertLink) {
+        alertLink.addEventListener('click', () => {
+          const anomBtn = document.getElementById('btn-anomaly');
+          if (anomBtn) anomBtn.click();
+        });
+      }
+
+      // Sidebar Settings shortcut -> toggle language
+      const setLink = document.getElementById('nav-settings-link');
+      if (setLink) {
+        setLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          const langBtn = document.getElementById('btn-lang');
+          if (langBtn) langBtn.click();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

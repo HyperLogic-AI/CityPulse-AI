@@ -1,0 +1,9 @@
+2026-12-13 13:17:33 - citypulse - INFO - [logger.py:82] - OP: test_operation | status=success
+2026-12-13 13:17:33 - citypulse - INFO - [logger.py:106] - METRIC: test_metric=42.5 | unit=ms
+2026-12-13 13:17:33 - citypulse - INFO - [timing.py:34] - ⏱️  test_timer completed in 0.030s
+2026-12-13 13:17:33 - citypulse - INFO - [logger.py:106] - METRIC: timing_test_timer=0.030157804489135742 | 
+2026-12-13 13:17:33 - citypulse - WARNING - [logger.py:99] - WARN: Filled 1 NaN values in traffic_volume | 
+2026-12-13 13:17:33 - citypulse - WARNING - [logger.py:99] - WARN: Removed 1 duplicate rows | 
+2026-12-13 13:17:33 - citypulse - INFO - [logger.py:106] - METRIC: mae=3.5 | baseline=138.16
+2026-12-13 13:17:33 - citypulse - INFO - [logger.py:106] - METRIC: r2=0.9897797356828194 | baseline=0.9777
+2026-12-13 13:17:33 - citypulse - WARNING - [monitoring.py:85] - MAE drift detected: 3.50 vs baseline 138.16 (-97.5%)

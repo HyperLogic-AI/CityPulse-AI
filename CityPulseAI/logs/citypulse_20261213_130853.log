@@ -1,0 +1,32 @@
+2026-12-13 13:08:53 - citypulse - INFO - [logger.py:82] - OP: pipeline_start | dataset=data/processed/traffic_hourly_2022_2026.csv
+2026-12-13 13:08:54 - citypulse - INFO - [pipeline.py:205] - Loaded 42816 rows from data/processed/traffic_hourly_2022_2026.csv
+2026-12-13 13:08:54 - citypulse - INFO - [timing.py:34] - ⏱️  data_loading completed in 0.500s
+2026-12-13 13:08:54 - citypulse - INFO - [logger.py:106] - METRIC: timing_data_loading=0.49997496604919434 | 
+2026-12-13 13:08:54 - citypulse - WARNING - [logger.py:99] - WARN: Filled 42816 NaN values in holiday | 
+2026-12-13 13:08:54 - citypulse - INFO - [pipeline.py:221] - Added default location_id: metro_1
+2026-12-13 13:08:54 - citypulse - INFO - [pipeline.py:224] - Pipeline has 1 locations
+2026-12-13 13:08:55 - citypulse - INFO - [pipeline.py:233] - Built features: 42648 rows, 27 columns
+2026-12-13 13:08:55 - citypulse - INFO - [timing.py:34] - ⏱️  feature_building completed in 0.867s
+2026-12-13 13:08:55 - citypulse - INFO - [logger.py:106] - METRIC: timing_feature_building=0.8672728538513184 | 
+2026-12-13 13:08:55 - citypulse - INFO - [pipeline.py:261] - Time split: train=26136, valid=8760, test=7752
+2026-12-13 13:08:55 - citypulse - INFO - [pipeline.py:270] - Primary sensor: metro_1
+2026-12-13 13:09:44 - citypulse - INFO - [forecast.py:76] - Fitted models on 26136 samples
+2026-12-13 13:09:44 - citypulse - INFO - [timing.py:34] - ⏱️  model_fitting completed in 48.649s
+2026-12-13 13:09:44 - citypulse - INFO - [logger.py:106] - METRIC: timing_model_fitting=48.64879608154297 | 
+2026-12-13 13:09:44 - citypulse - INFO - [pipeline.py:279] - Early model trained
+2026-12-13 13:09:44 - citypulse - INFO - [timing.py:34] - ⏱️  early_model_training completed in 48.678s
+2026-12-13 13:09:44 - citypulse - INFO - [logger.py:106] - METRIC: timing_early_model_training=48.67805480957031 | 
+2026-12-13 13:09:45 - citypulse - INFO - [forecast.py:135] - Generated 8760 predictions
+2026-12-13 13:09:45 - citypulse - INFO - [timing.py:34] - ⏱️  prediction completed in 1.659s
+2026-12-13 13:09:45 - citypulse - INFO - [logger.py:106] - METRIC: timing_prediction=1.6594951152801514 | 
+2026-12-13 13:09:45 - citypulse - INFO - [pipeline.py:283] - Generated 8760 validation predictions
+2026-12-13 13:09:45 - citypulse - INFO - [timing.py:34] - ⏱️  validation_prediction completed in 1.703s
+2026-12-13 13:09:45 - citypulse - INFO - [logger.py:106] - METRIC: timing_validation_prediction=1.7033660411834717 | 
+2026-12-13 13:09:45 - citypulse - INFO - [pipeline.py:296] - Interval scale: 0.5
+2026-12-13 13:09:47 - citypulse - INFO - [anomalies_v2.py:194] - Fitted Isolation Forest on 504 samples
+2026-12-13 13:09:47 - citypulse - INFO - [timing.py:34] - ⏱️  anomaly_detector_fit completed in 1.394s
+2026-12-13 13:09:47 - citypulse - INFO - [logger.py:106] - METRIC: timing_anomaly_detector_fit=1.3944237232208252 | 
+2026-12-13 13:09:48 - citypulse - INFO - [anomalies_v2.py:263] - Computed anomaly scores for 8760 samples; mean=0.867
+2026-12-13 13:09:48 - citypulse - INFO - [timing.py:34] - ⏱️  anomaly_scoring completed in 1.065s
+2026-12-13 13:09:48 - citypulse - INFO - [logger.py:106] - METRIC: timing_anomaly_scoring=1.0654044151306152 | 
+2026-12-13 13:09:48 - citypulse - INFO - [pipeline.py:308] - Anomaly threshold: 1.9244

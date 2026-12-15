@@ -1,0 +1,199 @@
+{
+  "project": "City Pulse AI - Challenge 19",
+  "dataset": "traffic_hourly_2022_2026.csv",
+  "n_locations": 1,
+  "primary_sensor": "metro_1",
+  "split": "calendar years: train through 2025, threshold on 2025, test from 2026",
+  "location_note": "One series (metro_1) when the file has no location_id.",
+  "train_period": "2022-01-08 00:00:00 to 2025-12-31 23:00:00",
+  "validation_period": "2025-01-01 00:00:00 to 2025-12-31 23:00:00",
+  "test_period": "2026-01-01 00:00:00 to 2026-11-19 23:00:00",
+  "forecasting_metrics": {
+    "MAE": 138.16,
+    "RMSE": 197.2,
+    "R2": 0.9777,
+    "confidence_interval": "90% (5th-95th quantile band)",
+    "interval_coverage": 0.9079,
+    "interval_scale": 1.0,
+    "interval_note": "Half-width multiplied by a factor chosen on validation so nominal 90% coverage is reached there. Test labels were not used."
+  },
+  "baselines": [
+    {
+      "name": "quantile_model",
+      "MAE": 138.16,
+      "RMSE": 197.2
+    },
+    {
+      "name": "lag_1",
+      "MAE": 489.1,
+      "RMSE": 600.05
+    },
+    {
+      "name": "lag_24",
+      "MAE": 303.4,
+      "RMSE": 431.07
+    },
+    {
+      "name": "lag_168",
+      "MAE": 193.16,
+      "RMSE": 276.2
+    },
+    {
+      "name": "calendar_median",
+      "MAE": 178.08,
+      "RMSE": 240.44
+    }
+  ],
+  "ablation": [
+    {
+      "features": "full",
+      "MAE": 137.57,
+      "subset": "first 8 location ids; residual on the training calendar; fewer trees"
+    },
+    {
+      "features": "without_weather",
+      "MAE": 137.54,
+      "subset": "first 8 location ids; residual on the training calendar; fewer trees"
+    },
+    {
+      "features": "without_calendar",
+      "MAE": 143.81,
+      "subset": "first 8 location ids; residual on the training calendar; fewer trees"
+    },
+    {
+      "features": "without_lags",
+      "MAE": 137.59,
+      "subset": "first 8 location ids; residual on the training calendar; fewer trees"
+    }
+  ],
+  "horizons": {
+    "sensors": [
+      "metro_1"
+    ],
+    "origins_per_sensor": 46,
+    "stride_hours": 168,
+    "point_forecast": "learned residual shrunk by 0.85**(horizon-1) toward the training seasonal median",
+    "interval": "validation scale times sqrt(horizon); not a fully calibrated multi-step interval",
+    "horizons": [
+      {
+        "horizon_hours": 6,
+        "MAE": 117.77,
+        "interval_coverage": 1.0,
+        "sensors": 1
+      },
+      {
+        "horizon_hours": 12,
+        "MAE": 138.27,
+        "interval_coverage": 1.0,
+        "sensors": 1
+      },
+      {
+        "horizon_hours": 24,
+        "MAE": 145.14,
+        "interval_coverage": 1.0,
+        "sensors": 1
+      }
+    ]
+  },
+  "error_profile": {
+    "mae_by_hour": [
+      132.38,
+      136.26,
+      149.85,
+      129.36,
+      142.2,
+      131.94,
+      134.11,
+      135.74,
+      142.42,
+      127.44,
+      168.16,
+      140.81,
+      134.79,
+      136.49,
+      146.21,
+      137.9,
+      134.54,
+      138.95,
+      144.2,
+      136.47,
+      131.65,
+      132.3,
+      136.99,
+      134.6
+    ],
+    "mae_by_dow": [
+      136.32,
+      135.19,
+      135.38,
+      142.47,
+      138.33,
+      140.05,
+      139.27
+    ]
+  },
+  "sensor_mae": [
+    {
+      "location_id": "metro_1",
+      "MAE": 138.16
+    },
+    {
+      "location_id": "metro_1",
+      "MAE": 138.16
+    }
+  ],
+  "anomaly_detection_metrics": {
+    "method": "Causal contextual residual and previous-hour jump",
+    "threshold": 2.0893,
+    "true_anomalies_in_test": 14,
+    "detected_unusual_in_test": 30,
+    "Precision": 0.433,
+    "Recall": 0.929,
+    "F1_Score": 0.591,
+    "ROC_AUC": 0.9956,
+    "PR_AUC": 0.9306,
+    "threshold_rule": "quantile 0.999 of validation residual scores; the test window was not used to set it",
+    "labels_note": "Detection is after the hour is observed, not an early warning.",
+    "pr_curve": [
+      {
+        "threshold": 1.2448,
+        "precision": 0.018,
+        "recall": 1.0
+      },
+      {
+        "threshold": 1.3886,
+        "precision": 0.034,
+        "recall": 0.929
+      },
+      {
+        "threshold": 1.7303,
+        "precision": 0.167,
+        "recall": 0.929
+      },
+      {
+        "threshold": 1.9209,
+        "precision": 0.333,
+        "recall": 0.929
+      },
+      {
+        "threshold": 2.1933,
+        "precision": 0.542,
+        "recall": 0.929
+      },
+      {
+        "threshold": 4.718,
+        "precision": 1.0,
+        "recall": 0.571
+      }
+    ]
+  },
+  "limitations": [
+    "Weather is used only when the file has those columns; otherwise those features are zero.",
+    "Occupancy and speed enter only as the previous hour, not the target hour.",
+    "One-step metrics use lagged observations. Longer horizons shrink the residual toward the seasonal median; the band is still a heuristic.",
+    "The point forecast is the hour-weekday median plus a learned residual. The median is fit on training rows only.",
+    "The interval scale is chosen on validation only.",
+    "Anomaly flags are observation-time residuals, not an early warning.",
+    "Ablation is a smaller fit. It is not the headline MAE."
+  ]
+}

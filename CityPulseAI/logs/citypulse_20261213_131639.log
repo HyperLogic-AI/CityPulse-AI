@@ -1,0 +1,6 @@
+2026-12-13 13:16:39 - citypulse - INFO - [logger.py:82] - OP: test_operation | status=success | duration_ms=42
+2026-12-13 13:16:39 - citypulse - INFO - [logger.py:106] - METRIC: test_metric=42.5 | unit=ms
+2026-12-13 13:16:39 - citypulse - INFO - [<string>:23] - Test log message
+2026-12-13 13:16:39 - citypulse - INFO - [timing.py:34] - ⏱️  test_timer completed in 0.099s
+2026-12-13 13:16:39 - citypulse - INFO - [logger.py:106] - METRIC: timing_test_timer=0.09891629219055176 | 
+2026-12-13 13:16:39 - citypulse - WARNING - [logger.py:99] - WARN: Filled 1 NaN values in traffic_volume | 

@@ -1,0 +1,4 @@
+date_time,predicted_traffic,predicted_trend,ci_low_90,ci_high_90,actual_traffic,status
+2026-11-20 00:00:00,539.3,decreasing,295.8,808.3,,Not evaluated
+2026-11-20 01:00:00,544.1,stable,315.0,805.5,,Not evaluated
+2026-11-20 02:00:00,549.1,stable,333.0,823.4,,Not evaluated
